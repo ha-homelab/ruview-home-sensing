@@ -1,5 +1,5 @@
 # Read the unchanged ARM64 runtime files without executing that architecture.
-FROM --platform=linux/arm64 docker.io/ruvnet/wifi-densepose@sha256:7ccb73a2e6eaeea22bd5001f0b338d53776e7de6438dc957a88f4a93cd68cf8c AS runtime-base
+FROM --platform=linux/arm64 docker.io/ruvnet/wifi-densepose@sha256:9e571dc0cbcf6935325337bb38129566b0bb8e44329103bf9b79b6cbe321f8f9 AS runtime-base
 
 # Cross-build on amd64 for arm64. Keep the Bookworm cross sysroot compatible
 # with the exact original runtime image rather than the build host's Ubuntu.
