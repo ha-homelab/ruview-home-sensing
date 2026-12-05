@@ -101,7 +101,7 @@ jobs:
           expected_transport = Path(os.environ["GITHUB_WORKSPACE"]) / "firmware/build-security/packages.json"
           assert json.loads(Path("BUILD_TRANSPORT_PACKAGES.json").read_text()) == json.loads(expected_transport.read_text())
           transport = Path("BUILD_TRANSPORT.txt").read_text()
-          for version in ("3.8.3-1.1ubuntu3.6", "1.59.0-1ubuntu0.4", "Version: 2.8.0"):
+          for version in ("3.8.3-1.1ubuntu3.6", "1.59.0-1ubuntu0.5", "Version: 2.8.0"):
               assert version in transport, f"Missing repaired build transport: {version}"
           notices = Path("licenses/third-party")
           notice_manifest = json.loads((notices / "manifest.json").read_text())
