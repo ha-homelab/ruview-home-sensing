@@ -684,7 +684,7 @@
           "component_group": "nghttp2",
           "disposition": "repaired_before_affected_use_pending_full_image_build",
           "confidence": "high",
-          "reason": "Git HTTPS can negotiate HTTP/2; CVE-2026-27135 concerns client session termination and is not excluded as a server-only issue. Pin Ubuntu libnghttp2-14 1.59.0-1ubuntu0.4, containing the .3 termination fix, before the Git fetch; assert installed version and linkage. CVE-2026-58055 requires nghttpx reverse-proxy Upgrade/backend forwarding, not this client, and the selected package also contains its correction.",
+          "reason": "Git HTTPS can negotiate HTTP/2; CVE-2026-27135 concerns client session termination and is not excluded as a server-only issue. Pin Ubuntu libnghttp2-14 1.59.0-1ubuntu0.5, containing the .3 termination fix and the .5 correction to that patch (LP: #2175561), before the Git fetch; assert installed version and linkage. CVE-2026-58055 requires nghttpx reverse-proxy Upgrade/backend forwarding, not this client, and the selected package also contains its correction.",
           "packages": [
             "libnghttp2-14"
           ],

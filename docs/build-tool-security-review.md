@@ -22,7 +22,8 @@ needed additional corrections:
 - **nghttp2:** the client-session termination issue
   [CVE-2026-27135](https://www.cve.org/CVERecord?id=CVE-2026-27135) is relevant
   to an HTTP/2 client. The build installs Ubuntu `libnghttp2-14`
-  `1.59.0-1ubuntu0.4`, which includes the earlier `.3` correction.
+  `1.59.0-1ubuntu0.5`, which includes the earlier `.3` correction and the `.5`
+  fix to the `.4` CVE-2026-58055 patch (LP: #2175561).
 - **urllib3:** `idf-component-manager` 2.4.9 downloads with Requests'
   `stream=True`, follows redirects and iterates response content. That
   reaches the decompression paths in
