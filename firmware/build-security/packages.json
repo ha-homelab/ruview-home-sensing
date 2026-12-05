@@ -10,11 +10,11 @@
       "architecture": "amd64"
     },
     {
-      "path": "debs/amd64/libnghttp2-14_1.59.0-1ubuntu0.4_amd64.deb",
-      "url": "https://security.ubuntu.com/ubuntu/pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.4_amd64.deb",
-      "sha256": "73adcbb9df32cd7c9d46b1c7598bbbbcf249be705d62d966694cfc9976a15dfe",
+      "path": "debs/amd64/libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb",
+      "url": "https://security.ubuntu.com/ubuntu/pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb",
+      "sha256": "6df9ad33bf0962b5a1c290cf463920e5f1ca99a127e0084611faf8ddfa31d3c9",
       "package": "libnghttp2-14",
-      "version": "1.59.0-1ubuntu0.4",
+      "version": "1.59.0-1ubuntu0.5",
       "architecture": "amd64"
     },
     {
@@ -26,11 +26,11 @@
       "architecture": "arm64"
     },
     {
-      "path": "debs/arm64/libnghttp2-14_1.59.0-1ubuntu0.4_arm64.deb",
-      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.4_arm64.deb",
-      "sha256": "ec812e0b82dfb315b140020f4c8434191a89cf42c49dbb82605d0892b6783b59",
+      "path": "debs/arm64/libnghttp2-14_1.59.0-1ubuntu0.5_arm64.deb",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.5_arm64.deb",
+      "sha256": "53358ea3e806c43b858c47b035137755cececb050cf059a6fa60b8ff438aa5fe",
       "package": "libnghttp2-14",
-      "version": "1.59.0-1ubuntu0.4",
+      "version": "1.59.0-1ubuntu0.5",
       "architecture": "arm64"
     },
     {

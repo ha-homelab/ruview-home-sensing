@@ -8,9 +8,9 @@ RUN cd /build-security && sha256sum --check SHA256SUMS && \
     arch="$(dpkg --print-architecture)" && \
     dpkg --install \
       "debs/$arch/libgnutls30t64_3.8.3-1.1ubuntu3.6_${arch}.deb" \
-      "debs/$arch/libnghttp2-14_1.59.0-1ubuntu0.4_${arch}.deb" && \
+      "debs/$arch/libnghttp2-14_1.59.0-1ubuntu0.5_${arch}.deb" && \
     test "$(dpkg-query -W -f='${Version}' libgnutls30t64)" = 3.8.3-1.1ubuntu3.6 && \
-    test "$(dpkg-query -W -f='${Version}' libnghttp2-14)" = 1.59.0-1ubuntu0.4 && \
+    test "$(dpkg-query -W -f='${Version}' libnghttp2-14)" = 1.59.0-1ubuntu0.5 && \
     /opt/esp/python_env/idf5.4_py3.12_env/bin/python -m pip install \
       --disable-pip-version-check --no-index --no-deps --require-hashes \
       --find-links wheels -r requirements.txt && \
