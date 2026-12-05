@@ -1,3 +1,8 @@
+# Hold ESP-IDF at the reviewed 5.4.4 pin. wifi-security/source.json hash-locks the
+# supplicant sources this build rewrites (wpa.c, esp_wifi_types_generic.h,
+# defs.h), and firmware/fleet/boot_rule.py plus BOOT-RULE.md bind the first-attempt
+# boot contract to this exact image. 5.4.5 changes the rsn_supp send path, so the
+# cipher-policy patch and the boot rule need review together before any upgrade.
 ARG IDF_IMAGE=espressif/idf:v5.4.4@sha256:9ce51d4ace496845678065dc86f8e55fb9c25fc9f01f45597042afa7ed546926
 FROM ${IDF_IMAGE} AS build
 SHELL ["/bin/bash", "-c"]
