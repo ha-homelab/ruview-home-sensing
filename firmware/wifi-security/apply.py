@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the cipher policy only to the pinned ESP-IDF 5.4.4 supplicant source."""
+"""Apply the cipher policy only to the pinned ESP-IDF 5.4.5 supplicant source."""
 
 import argparse
 import hashlib
