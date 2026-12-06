@@ -9,10 +9,10 @@ have separate assessments.
 
 ## Active download paths repaired
 
-The ESP-IDF 5.4.4 builder is pinned to
-`sha256:9ce51d4ace496845678065dc86f8e55fb9c25fc9f01f45597042afa7ed546926`.
+The ESP-IDF 5.4.5 builder is pinned to
+`sha256:37aa8dd680b6ed4b9865b9e64f755d57fc1bda542a213932443217a7596aefa7`.
 Its source tree remains the published SDK revision
-`296b6eab9445fd720e71aecab961e2d3fbca9944`. The base image's build clients
+`5e2c8faca4791cfcd64457a26109ab64b2c7dfc4`. The base image's build clients
 needed additional corrections:
 
 - **GnuTLS:** Git HTTPS uses this library. Certificate name-constraint, SAN

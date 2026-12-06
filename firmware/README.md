@@ -67,7 +67,7 @@ callback budget; host timings do not measure ESP32 performance.
 For password-protected networks, the default station requires WPA2/WPA3 with
 AES pairwise and group data ciphers.
 Patch `0020` raises the authentication threshold; the separately pinned
-`wifi-security/apply.py` patches ESP-IDF 5.4.4 before compilation to reject
+`wifi-security/apply.py` patches ESP-IDF 5.4.5 before compilation to reject
 WPA1/WEP/TKIP before the WPA key handshake. It checks selected cipher enum
 values, not an AP's advertised capability mask. Both input and patched source
 hashes are exported in `ruview-wifi-policy.json`. The public Docker recipe

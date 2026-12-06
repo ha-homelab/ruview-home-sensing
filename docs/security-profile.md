@@ -94,7 +94,7 @@ transport is protected.
 
 For password-protected networks, the normal ESP32-S3 firmware now requires
 WPA2 or WPA3 association and an AES data cipher for both pairwise and group traffic. Raising the scan threshold
-alone would still permit WPA2/TKIP. The separately pinned ESP-IDF 5.4.4
+alone would still permit WPA2/TKIP. The separately pinned ESP-IDF 5.4.5
 supplicant patch therefore checks the driver's selected protocol and cipher
 enum values at `wpa_set_bss`, before the original PMK/cache/nonce processing.
 It accepts RSN with CCMP, GCMP or GCMP-256 and rejects WPA1, WEP, TKIP and
@@ -106,7 +106,7 @@ before calling `esp_wifi_sta_connect_internal`. The binary radio driver's
 implementation is not independently inspected here.
 
 This opaque radio component does not introduce a proprietary cryptographic
-protocol. The pinned SDK's [supplicant build](https://github.com/espressif/esp-idf/blob/296b6eab9445fd720e71aecab961e2d3fbca9944/components/wpa_supplicant/CMakeLists.txt)
+protocol. The pinned SDK's [supplicant build](https://github.com/espressif/esp-idf/blob/5e2c8faca4791cfcd64457a26109ab64b2c7dfc4/components/wpa_supplicant/CMakeLists.txt)
 selects the published RSN implementation with either Mbed TLS crypto wrappers
 or its BSD-licensed internal AES implementation. The wrappers call Mbed TLS
 AES and HMAC primitives; optional hardware acceleration implements those same

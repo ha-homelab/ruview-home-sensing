@@ -29,14 +29,14 @@ receive parser runs before the application's callback. Espressif lists
 v5.4.2 and later as patched and no application workaround for v5.4.
 
 [`firmware/Dockerfile`](../firmware/Dockerfile) now selects the official
-v5.4.4 image at
-`sha256:9ce51d4ace496845678065dc86f8e55fb9c25fc9f01f45597042afa7ed546926`.
+v5.4.5 image at
+`sha256:37aa8dd680b6ed4b9865b9e64f755d57fc1bda542a213932443217a7596aefa7`.
 Its source revision is
-[`296b6eab9445fd720e71aecab961e2d3fbca9944`](https://github.com/espressif/esp-idf/tree/296b6eab9445fd720e71aecab961e2d3fbca9944),
-which contains the published correction. The complete ESP32-S3 build passed
-in [run 39367804957](https://github.com/ha-homelab/ruview-home-sensing/actions/runs/39367804957);
-its [firmware evidence](https://github.com/ha-homelab/ruview-home-sensing/actions/runs/39367804957/artifacts/12239999153)
-contains the actual SDK configuration, tool versions, map and ELF. This source
+[`5e2c8faca4791cfcd64457a26109ab64b2c7dfc4`](https://github.com/espressif/esp-idf/tree/5e2c8faca4791cfcd64457a26109ab64b2c7dfc4),
+which contains the published correction. The complete ESP32-S3 build for this
+pin is produced by the **ESP32-S3 firmware build** workflow, and its firmware
+evidence contains the actual SDK configuration, tool versions, map and ELF.
+Evidence from the earlier 5.4.4 pin does not qualify this build. This source
 fix does not update already installed devices.
 
 The [22-advisory SDK assessment](evidence/esp-idf-advisory-review.json)
@@ -46,7 +46,7 @@ specific version, target or entrypoint exclusions. In particular, the DHCP
 server is compiled and linked, but this S3 application starts station mode
 only; the upstream AP+STA branch requires both ESP32-C6 and its SoftAP option.
 That exclusion does not qualify an optional C6 SoftAP build. The selected
-5.4.4 version also meets the WPS advisory's patched-version minimum.
+5.4.5 version also meets the WPS advisory's patched-version minimum.
 
 That SDK selects Mbed TLS 3.6.5 at
 [`ffb280bb63c78bfec1e1ab55040671768c85c923`](https://github.com/espressif/mbedtls/tree/ffb280bb63c78bfec1e1ab55040671768c85c923).

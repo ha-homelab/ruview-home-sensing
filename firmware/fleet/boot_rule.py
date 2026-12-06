@@ -6,11 +6,11 @@ import build_profile
 from fleetlib import require, sha
 from plan_migration import TARGET, strict_json
 
-IDF_COMMIT = "296b6eab9445fd720e71aecab961e2d3fbca9944"
-IDF_IMAGE = "espressif/idf:v5.4.4@sha256:9ce51d4ace496845678065dc86f8e55fb9c25fc9f01f45597042afa7ed546926"
+IDF_COMMIT = "5e2c8faca4791cfcd64457a26109ab64b2c7dfc4"
+IDF_IMAGE = "espressif/idf:v5.4.5@sha256:37aa8dd680b6ed4b9865b9e64f755d57fc1bda542a213932443217a7596aefa7"
 IDF_SOURCES = {
-    "components/bootloader_support/src/bootloader_utility.c": "5ae38992cce9e7a9f919a9923bf6acbbf6f74a24d4f4c13ce3cf6c488cbe8401",
-    "components/bootloader_support/src/bootloader_common_loader.c": "24e78c681997257648a66673d78f923e8b91c087c6f8f7edddd9a78ec56c1981",
+    "components/bootloader_support/src/bootloader_utility.c": "5ada861a986b439c11932a1f98774684c15895e3df363ded1981253336e16b52",
+    "components/bootloader_support/src/bootloader_common_loader.c": "4fa6c2e2f7a85845884e39bbc2acc2a3992a5c9f12283f835c9368e9c8d03c59",
     "components/bootloader/subproject/main/bootloader_start.c": "b9be53d67dd3b319f8bba3474e605e6cf867e11515240e79cd7282e4a7c7a08f",
 }
 BOOT_ARTIFACTS = (
