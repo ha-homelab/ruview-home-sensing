@@ -1621,9 +1621,9 @@ trame-vuetify==3.3.0 \
     --hash=sha256:3a68a8457a439c1f2d456bfa1004091116a4c9988503f594fd44e980222773f2 \
     --hash=sha256:cdef8316d7e7100a6a35aa6d76dd03263956041b534578ba9218f316ffc7d9f9
     # via cadquery
-trimesh==5.2.3 \
-    --hash=sha256:363a1a7d51f4d1ba264c2b867c2316e06251031864832dd25781abbd6ffd984d \
-    --hash=sha256:62261e77e19a89014be4c1a68069a062a7ecabb07ce6c7526040f52453a2c827
+trimesh==5.2.4 \
+    --hash=sha256:7df0c41da5733bc55b701d2ad5a22f2100733c006d6a2a83177c39264d0d1b03 \
+    --hash=sha256:8b02945e45eea6021ddd60d29a578c08f5fa1a923056e07e892417e6f2f0acb2
     # via -r mechanical/enclosure/requirements.txt
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
