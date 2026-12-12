@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 python:3.15-alpine@sha256:26d2dffd352142540cf826ffdaa865d49c5288052372d2893b2d33cc34fd8d19
+FROM --platform=linux/amd64 python:3.15-alpine@sha256:33739afe4a33b86553ae44e38e31b4b587186adadc77d8199a24207188f77a3b
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
