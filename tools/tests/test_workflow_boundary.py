@@ -104,9 +104,9 @@ class MetadataCallerTests(unittest.TestCase):
             with self.subTest(path=path):
                 accepted = f"uses: {toolkit}{path}@{expected}\n".encode()
                 self.assertEqual(WORKFLOWS.workflow_errors("ci.yml", accepted), [])
-                for changed in (
-                    ({other, WORKFLOWS.MERGE_TOOLKIT, "a" * 40, "main"}) - {expected}
-                ):
+                for changed in {other, WORKFLOWS.MERGE_TOOLKIT, "a" * 40, "main"} - {
+                    expected
+                }:
                     rejected = f"uses: {toolkit}{path}@{changed}\n".encode()
                     self.assertTrue(WORKFLOWS.workflow_errors("ci.yml", rejected))
 
