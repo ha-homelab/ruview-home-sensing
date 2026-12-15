@@ -8,7 +8,7 @@ COPY assumed_activity/requirements.txt /app/assumed_activity/requirements.txt
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: \
     --platform any --target /dependencies -r /app/assumed_activity/requirements.txt
 
-FROM --platform=linux/amd64 python:3.15-alpine@sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732
+FROM --platform=linux/amd64 python:3.15-alpine@sha256:ea999940db7b53a00bca06859e4f9e029f432f6c9a30a5138ef3a6e74925d568
 WORKDIR /app
 COPY --from=dependencies /dependencies/ /opt/python-dependencies/
 COPY ruview_http.py ./
