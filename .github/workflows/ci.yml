@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scope:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@3fda993253a0beafb8310bf2dc9f7065be05e48e # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f # main
     with:
       force-full: false
   public-boundary:
@@ -369,7 +369,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - uses: victron-venus/venus-os-ci-toolkit/actions/setup-python@21a366f200f0371a10a6de7ad6ca263af230b842 # main; shared, immutable
+      - uses: victron-venus/venus-os-ci-toolkit/actions/setup-python@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f # main; shared, immutable
         with:
           python-version: '3.13'
       - name: Install the pinned CMake wheel for host component checks
@@ -499,7 +499,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: victron-venus/venus-os-ci-toolkit/actions/setup-python@21a366f200f0371a10a6de7ad6ca263af230b842 # main
+      - uses: victron-venus/venus-os-ci-toolkit/actions/setup-python@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f # main
         with:
           python-version: '3.13'
       - name: Install locked runtime and numerical dependencies
@@ -532,7 +532,7 @@ jobs:
     uses: ./.github/workflows/enclosure-cad.yml
   security:
     needs: public-boundary
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@3fda993253a0beafb8310bf2dc9f7065be05e48e # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f # main
     permissions:
       contents: read
       actions: read
