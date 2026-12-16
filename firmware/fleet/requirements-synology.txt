@@ -8,7 +8,7 @@ esp-pylib==1.2.1
 esp_idf_nvs_partition_gen==0.4.0
 esptool==5.7.0
 intelhex==2.3.0
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
 mdurl==0.1.2
 pycparser==3.12
 Pygments==2.21.0

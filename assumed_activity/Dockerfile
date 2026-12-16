@@ -1,6 +1,6 @@
 # Install only architecture-independent wheels on the chosen native builder.
 ARG DEPENDENCY_PLATFORM=linux/amd64
-ARG DEPENDENCY_IMAGE=python:3.15-alpine@sha256:33739afe4a33b86553ae44e38e31b4b587186adadc77d8199a24207188f77a3b
+ARG DEPENDENCY_IMAGE=python:3.15-alpine@sha256:126f2210ebec7ff8255c04c07ffe01d28b3bbce1bad53db9eb07291d26515b42
 FROM --platform=${DEPENDENCY_PLATFORM} ${DEPENDENCY_IMAGE} AS dependencies
 WORKDIR /app
 COPY requirements.txt requirements-public.txt /app/
@@ -8,7 +8,7 @@ COPY assumed_activity/requirements.txt /app/assumed_activity/requirements.txt
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: \
     --platform any --target /dependencies -r /app/assumed_activity/requirements.txt
 
-FROM --platform=linux/amd64 python:3.15-alpine@sha256:ea999940db7b53a00bca06859e4f9e029f432f6c9a30a5138ef3a6e74925d568
+FROM --platform=linux/amd64 python:3.15-alpine@sha256:93eab76ffab2e66f6de1d23462282416ab6f0d99938f18d5f2d2ba4fc3845b23
 WORKDIR /app
 COPY --from=dependencies /dependencies/ /opt/python-dependencies/
 COPY ruview_http.py ./
