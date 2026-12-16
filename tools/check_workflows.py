@@ -5,16 +5,16 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLKIT = "3fda993253a0beafb8310bf2dc9f7065be05e48e"
-MERGE_TOOLKIT = "3fda993253a0beafb8310bf2dc9f7065be05e48e"
-# Composite actions retain their independently pinned implementation.
-TOOLKIT_ACTIONS = "21a366f200f0371a10a6de7ad6ca263af230b842"
+TOOLKIT = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
+MERGE_TOOLKIT = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
+# Composite actions carry their own pin, which may diverge from the workflow pin.
+TOOLKIT_ACTIONS = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
 # These reviewed callers execute only pinned toolkit metadata logic on hosted
 # runners. Any byte change needs independent review and an intentional pin update;
 # neither a filename alone nor a privileged event grants an exemption.
 METADATA_CALLERS = {
-    "auto-approve.yml": "2b999401eb2322392ad719e36bf031eab45f891c0e21c832296fab99cbc88ecb",
-    "auto-merge.yml": "3c04519e4ab6a10d2512624a6b443e0d167c8b6a66f983ec1de71ff4299c8063",
+    "auto-approve.yml": "c8c8d6de02ca17d97b615475f9f5a2d8be46ff502c700d01bc12259aa8f08b2b",
+    "auto-merge.yml": "992b59d8a087db87c9c81554f8204844f3de712f576cdc9dbcdd504a09de237e",
 }
 
 
