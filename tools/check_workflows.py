@@ -5,16 +5,46 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLKIT = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
-MERGE_TOOLKIT = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
+WORKFLOW_PIN = re.compile(r"venus-os-ci-toolkit/\.github/workflows/[^@\s]+@([0-9a-f]{40})")
+ACTION_PIN = re.compile(r"venus-os-ci-toolkit/actions/[^@\s]+@([0-9a-f]{40})")
+
+
+def named_revisions(pattern, names=None):
+    """Every toolkit revision the workflows name, read from the workflows themselves.
+
+    A pin is a fact about this tree, not a constant a test may hold: a checker
+    that carries the revision as a literal describes the tree it was written for
+    and stays quiet the next time the pin moves.
+    """
+    directory = ROOT / ".github/workflows"
+    paths = [directory / name for name in names] if names else sorted(
+        (*directory.glob("*.yml"), *directory.glob("*.yaml"))
+    )
+    return sorted({match.group(1) for path in paths if path.is_file() for match in pattern.finditer(path.read_text())})
+
+
+def single_revision(pattern, kind, names=None):
+    """The one revision a kind of call site names, refusing a tree that names two."""
+    revisions = named_revisions(pattern, names)
+    if len(revisions) != 1:
+        raise RuntimeError(
+            f"The workflows must name one {kind} revision, not "
+            + (", ".join(revisions) if revisions else "none")
+        )
+    return revisions[0]
+
+
+TOOLKIT = single_revision(WORKFLOW_PIN, "toolkit workflow")
 # Composite actions carry their own pin, which may diverge from the workflow pin.
-TOOLKIT_ACTIONS = "ac435cf0038e3f886abe660ec34c8d769ce0d505"
+TOOLKIT_ACTIONS = single_revision(ACTION_PIN, "toolkit composite action")
+# The merge caller is reviewed separately, so its pin is read from its own file.
+MERGE_TOOLKIT = single_revision(WORKFLOW_PIN, "auto-merge toolkit workflow", ["auto-merge.yml"])
 # These reviewed callers execute only pinned toolkit metadata logic on hosted
 # runners. Any byte change needs independent review and an intentional pin update;
 # neither a filename alone nor a privileged event grants an exemption.
 METADATA_CALLERS = {
-    "auto-approve.yml": "c8c8d6de02ca17d97b615475f9f5a2d8be46ff502c700d01bc12259aa8f08b2b",
-    "auto-merge.yml": "992b59d8a087db87c9c81554f8204844f3de712f576cdc9dbcdd504a09de237e",
+    "auto-approve.yml": "9bf029d1e02486e04747f2d61777f5a222bfb7d78fd215c09bc27f2e5fe5fa7f",
+    "auto-merge.yml": "197dbb09bb223b4bf67fc857af145a0ffb69dfbba52901ca6a5797cc957e86a6",
 }
 
 
