@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-merge.yml@4f9519d22d01dfb70ff124b69a29efdf4619c416 # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-merge.yml@519b64d280a16794c4cd47761f8466d4395fed9f # main
     with:
       runner-labels: '["ubuntu-24.04"]'
       # Include the existing owned Renovate account in reviewed merges.
