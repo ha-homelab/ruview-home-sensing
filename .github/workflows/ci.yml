@@ -557,9 +557,26 @@ jobs:
         run: |
           import json, os
           results = json.loads(os.environ['RESULTS'])
-          expected = ['assumed-activity-container', 'bridge-container', 'collector-build', 'enclosure', 'firmware-build', 'packages', 'public-boundary', 'scope', 'security', 'validate']
-          always = ['public-boundary', 'scope', 'security']
-          if set(results) != set(expected):
+          # Every job this gate certifies and the jobs it waits on. A skip is
+          # only ever a pass when a proven policy states it, so the gate must
+          # know which job could have stopped a skipped job from starting:
+          # otherwise a failed prerequisite and a job that was refused by policy
+          # look the same, and the message names neither.
+          prerequisites = {
+              'assumed-activity-container': ('public-boundary', 'scope'),
+              'bridge-container': ('public-boundary', 'scope'),
+              'collector-build': ('public-boundary', 'scope'),
+              'enclosure': ('public-boundary', 'scope'),
+              'firmware-build': ('public-boundary', 'scope'),
+              'packages': ('public-boundary', 'scope'),
+              'public-boundary': (),
+              'scope': (),
+              'security': ('public-boundary',),
+              'validate': ('public-boundary', 'scope'),
+          }
+          # These run on every selected path, documentation-only included.
+          policy = {'public-boundary', 'scope', 'security'}
+          if set(results) != set(prerequisites):
               raise SystemExit('Validation job inventory differs')
           scope = results['scope']
           outputs = scope.get('outputs', {})
@@ -568,10 +585,25 @@ jobs:
               raise SystemExit('Change scope did not succeed')
           if run == 'false' and outputs.get('reason') != 'documentation-only':
               raise SystemExit('Unproven documentation-only scope')
-          failed = {}
-          for name, value in results.items():
-              wanted = 'success' if run == 'true' or name in always else 'skipped'
-              if value['result'] != wanted:
-                  failed[name] = {'actual': value['result'], 'expected': wanted}
+          failed, not_started = {}, {}
+          for name, waited_on in prerequisites.items():
+              result = results[name]['result']
+              # The one accepted skip: a documentation-only change, which the
+              # scope job proved above, skips the build jobs it cannot need.
+              wanted = 'success' if run == 'true' or name in policy else 'skipped'
+              if result == wanted:
+                  continue
+              blockers = [job for job in waited_on if results[job]['result'] != 'success']
+              if result == 'skipped' and blockers:
+                  # Not a policy skip. The job never started because a job it
+                  # waits on did not succeed; that job is the failure, and naming
+                  # this one as a failure would blame a job with nothing to answer.
+                  not_started[name] = blockers[0]
+              else:
+                  failed[name] = {'actual': result, 'expected': wanted}
           if failed:
-              raise SystemExit(f'Validation did not pass: {failed}')
+              message = f'Validation did not pass: {failed}'
+              if not_started:
+                  message += f'; never started behind a prerequisite that did not succeed: {not_started}'
+              raise SystemExit(message)
+          print('Documentation-only: required checks passed; build checks skipped.' if run == 'false' else 'All validation workflows passed.')

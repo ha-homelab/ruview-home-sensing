@@ -6,6 +6,11 @@ physical fit, RF behavior or acceptance of a particular installed device.
 The [public CI workflow](../.github/workflows/ci.yml) is the executable inventory
 of required jobs. It requires the public-data gate, both runtime containers,
 Python/UI/native/firmware checks, CAD and distribution/security checks.
+`Public CI gate` never reads a skip as a pass: it accepts one only when the job
+that proved the reason also succeeded, which today means a documentation-only
+change skipping the build jobs it cannot need. A job that never started because
+a job it waits on did not succeed is named as not started and reported against
+that job, so a failed boundary is one failure and not nine.
 
 ## Functional test map
 
