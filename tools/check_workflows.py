@@ -5,7 +5,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW_PIN = re.compile(r"venus-os-ci-toolkit/\.github/workflows/[^@\s]+@([0-9a-f]{40})")
+WORKFLOW_PIN = re.compile(
+    r"venus-os-ci-toolkit/\.github/workflows/[^@\s]+@([0-9a-f]{40})"
+)
 ACTION_PIN = re.compile(r"venus-os-ci-toolkit/actions/[^@\s]+@([0-9a-f]{40})")
 
 
@@ -17,10 +19,19 @@ def named_revisions(pattern, names=None):
     and stays quiet the next time the pin moves.
     """
     directory = ROOT / ".github/workflows"
-    paths = [directory / name for name in names] if names else sorted(
-        (*directory.glob("*.yml"), *directory.glob("*.yaml"))
+    paths = (
+        [directory / name for name in names]
+        if names
+        else sorted((*directory.glob("*.yml"), *directory.glob("*.yaml")))
     )
-    return sorted({match.group(1) for path in paths if path.is_file() for match in pattern.finditer(path.read_text())})
+    return sorted(
+        {
+            match.group(1)
+            for path in paths
+            if path.is_file()
+            for match in pattern.finditer(path.read_text())
+        }
+    )
 
 
 def single_revision(pattern, kind, names=None):
@@ -38,13 +49,18 @@ TOOLKIT = single_revision(WORKFLOW_PIN, "toolkit workflow")
 # Composite actions carry their own pin, which may diverge from the workflow pin.
 TOOLKIT_ACTIONS = single_revision(ACTION_PIN, "toolkit composite action")
 # The merge caller is reviewed separately, so its pin is read from its own file.
-MERGE_TOOLKIT = single_revision(WORKFLOW_PIN, "auto-merge toolkit workflow", ["auto-merge.yml"])
+MERGE_TOOLKIT = single_revision(
+    WORKFLOW_PIN, "auto-merge toolkit workflow", ["auto-merge.yml"]
+)
 # These reviewed callers execute only pinned toolkit metadata logic on hosted
 # runners. Any byte change needs independent review and an intentional pin update;
-# neither a filename alone nor a privileged event grants an exemption.
+# neither a filename alone nor a privileged event grants an exemption. The digests
+# are exact bytes, so the pin render changes them whenever it moves a caller's own
+# `uses:` revision: a render reddens this record, and the reader confirms the diff
+# is the pin line and records the bytes the tree now carries at the pin it names.
 METADATA_CALLERS = {
-    "auto-approve.yml": "9bf029d1e02486e04747f2d61777f5a222bfb7d78fd215c09bc27f2e5fe5fa7f",
-    "auto-merge.yml": "197dbb09bb223b4bf67fc857af145a0ffb69dfbba52901ca6a5797cc957e86a6",
+    "auto-approve.yml": "34d3cf350a6a9b28d23e861e4f15377de537b3bb56e0416f61aadd24d966e4ac",
+    "auto-merge.yml": "86dc206b5f04dbc2254e68896341e8e13d1654eacfbc6ceb493e07d3a87a1b67",
 }
 
 
