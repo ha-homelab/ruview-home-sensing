@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml@938ad18533c38edf4022df4bff027d8ec09f9f83 # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml@f54b96a99c159abe7f52046176bf6e3f8e6bf29d # main
     with:
       runner-labels: '["ubuntu-24.04"]'
       pull-request-number: ${{ inputs.pull-request-number || '' }}
