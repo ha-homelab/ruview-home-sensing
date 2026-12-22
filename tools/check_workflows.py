@@ -59,8 +59,8 @@ MERGE_TOOLKIT = single_revision(
 # `uses:` revision: a render reddens this record, and the reader confirms the diff
 # is the pin line and records the bytes the tree now carries at the pin it names.
 METADATA_CALLERS = {
-    "auto-approve.yml": "5b95f308853b57087cc2d6394f8eab2cada901f68905d194e2468fc0ac21b639",
-    "auto-merge.yml": "43a725d5c6f3864965ade33a944d8a14b12a57f777d9e6332bd5ab18f3fd6cfa",
+    "auto-approve.yml": "3bdb3e05377380c86aa6ec4554395fb76ce6633f251065324acc52f16eedf32f",
+    "auto-merge.yml": "d35edf06cad269ed654df4d6dc5755195156a63e211fa7ae77377b22a0fa1a1f",
 }
 
 
