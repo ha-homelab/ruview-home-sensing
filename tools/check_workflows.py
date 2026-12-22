@@ -58,6 +58,10 @@ MERGE_TOOLKIT = single_revision(
 # are exact bytes, so the pin render changes them whenever it moves a caller's own
 # `uses:` revision: a render reddens this record, and the reader confirms the diff
 # is the pin line and records the bytes the tree now carries at the pin it names.
+# The name this table is declared under, so a pin wave reads it from the tree
+# instead of guessing at one literal: `scripts/converge_toolkit_pins.py` rewrites
+# every file-keyed digest here after it moves the pin, from the bytes it just wrote.
+# toolkit-pin-table: METADATA_CALLERS
 METADATA_CALLERS = {
     "auto-approve.yml": "3bdb3e05377380c86aa6ec4554395fb76ce6633f251065324acc52f16eedf32f",
     "auto-merge.yml": "d35edf06cad269ed654df4d6dc5755195156a63e211fa7ae77377b22a0fa1a1f",
