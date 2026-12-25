@@ -63,8 +63,8 @@ MERGE_TOOLKIT = single_revision(
 # every file-keyed digest here after it moves the pin, from the bytes it just wrote.
 # toolkit-pin-table: METADATA_CALLERS
 METADATA_CALLERS = {
-    "auto-approve.yml": "1c6120ace9aac52fb79fcf6e74631d352d76f531a486da8f8f22fb4e2fed0e78",
-    "auto-merge.yml": "f181a69a91e6f1efb8e5b0f98026b3278b125676478ca4dfd482a33dcc9a1802",
+    "auto-approve.yml": "b374e452a5220ee78727ec2ba8d42f5ec7cdac31333ea0fa35ea5191b792e109",
+    "auto-merge.yml": "6c6a12086a1c4cdee78f1932b7a95394adbe7cafb095f9e35fd4a2182887b8d6",
 }
 
 
